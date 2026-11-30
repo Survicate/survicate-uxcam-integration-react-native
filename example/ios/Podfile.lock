@@ -1892,7 +1892,7 @@ PODS:
     - React-RCTFBReactNativeSpec
     - ReactCommon/turbomodule/core
     - SocketRocket
-  - react-native-survicate (9.0.0):
+  - react-native-survicate (10.0.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -1920,7 +1920,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - SocketRocket
-    - Survicate (= 9.0.1)
+    - Survicate (= 10.0.1)
     - Yoga
   - React-NativeModulesApple (0.83.4):
     - boost
@@ -2509,8 +2509,8 @@ PODS:
     - UXCam (~> 3.11.1)
     - Yoga
   - SocketRocket (0.7.1)
-  - Survicate (9.0.1)
-  - survicate-uxcam-integration-react-native (1.4.0):
+  - Survicate (10.0.1)
+  - survicate-uxcam-integration-react-native (1.5.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -2538,7 +2538,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - SocketRocket
-    - Survicate (~> 9.0)
+    - Survicate (~> 10.0)
     - UXCam
     - Yoga
   - UXCam (3.11.1)
@@ -2841,7 +2841,7 @@ SPEC CHECKSUMS:
   React-logger: 993e4b9793768764e0fdd379ad1d6582f7905463
   React-Mapbuffer: 3a5f700ed673820ab4b1b35ba0cf8476400bc4c5
   React-microtasksnativemodule: 094677e625f12276a8f871844a5ee6a945a90221
-  react-native-survicate: 7e04081befb20a8853dbf33bc69a7f149cba7437
+  react-native-survicate: cbcfb20cc283fd13b2d64c3f342ea57b6aa810ec
   React-NativeModulesApple: 29290351acc118784e158aa7b23c42719dc57617
   React-networking: d01f94f15d1a6fce689a8c57d2397a5a40b0b5aa
   React-oscompat: 854967d380ee2921c848790cdb942b42d22017d8
@@ -2877,8 +2877,8 @@ SPEC CHECKSUMS:
   ReactCommon: 5901ef412ae35cc727b9584d4f7e3e1f7f17c251
   RNUxcam: 33bfba1d29ed7748103634c14a3509f14106e36c
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  Survicate: 89b04aaefc2fc4a816e7e0102bee958dfa699e9a
-  survicate-uxcam-integration-react-native: 6152f5933a5be4c4e4c54f8c223be09cc7f9f304
+  Survicate: 39c97ea0c4d52dcfd0b076f6d3ba94e2629e76a9
+  survicate-uxcam-integration-react-native: fad7620de876eacec919fed5e8f4016e5b724a99
   UXCam: 23f9a036c01821ff2d30ae66ee38e2900eadf503
   Yoga: b669e79fa0f8d3f6f5e35372345f54b99e06b13c
 
