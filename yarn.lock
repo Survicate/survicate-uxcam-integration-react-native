@@ -1600,10 +1600,10 @@
   dependencies:
     "@sinonjs/commons" "^1.7.0"
 
-"@survicate/react-native-survicate@^9.0.0":
-  version "9.0.0"
-  resolved "https://registry.yarnpkg.com/@survicate/react-native-survicate/-/react-native-survicate-9.0.0.tgz#94b4f0510af0f7ba1f06c45f41b97f54a116722e"
-  integrity sha512-o415x6FPCJnrhqVu+TLuQq4+5y2MKDaSfmo06YXmyjnJTL8yPMzZHquJ78VLePC5fkpHGm+f2nuKbhEVv7GnTg==
+"@survicate/react-native-survicate@^10.0.0":
+  version "10.0.0"
+  resolved "https://registry.npmjs.org/@survicate/react-native-survicate/-/react-native-survicate-10.0.0.tgz#4ad46bb8135befebc0bd18ab5ceb6ffea01f93a3"
+  integrity sha512-cZYHVvwct6PKPCRqLiog2sY8cocRhkrq3k3Yn2JTvCQd5qDFZsNjZDBwoa9KNy+/6naf1CHeDe924q6OrN64aQ==
 
 "@types/babel__core@^7.1.14":
   version "7.20.5"
