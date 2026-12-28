@@ -6,6 +6,7 @@ import { AppState } from 'react-native';
 import RNUxcam from 'react-native-ux-cam';
 
 const PROVIDER_NAME = 'uxcam';
+const SESSION_URL_DELAY_MS = 2000;
 
 declare module '@survicate/react-native-survicate' {
   interface SurvicateIntegrations {
@@ -37,6 +38,7 @@ async function getSessionUrl(): Promise<string | null> {
 SurvicateIntegrations.prototype.addUXCamIntegration = function (): () => void {
   let isActive = true;
   let latestRequest = 0;
+  let verificationTimer: ReturnType<typeof setTimeout> | undefined;
 
   const clearSessionUrl = () => {
     latestRequest++;
@@ -62,10 +64,14 @@ SurvicateIntegrations.prototype.addUXCamIntegration = function (): () => void {
       refreshSessionUrl();
     },
   });
-  const verificationListener =
-    RNUxcam.addVerificationListener?.(refreshSessionUrl);
+  const verificationListener = RNUxcam.addVerificationListener?.(() => {
+    refreshSessionUrl();
+    clearTimeout(verificationTimer);
+    verificationTimer = setTimeout(refreshSessionUrl, SESSION_URL_DELAY_MS);
+  });
   const appStateListener = AppState.addEventListener('change', (state) => {
     if (state === 'background') {
+      clearTimeout(verificationTimer);
       clearSessionUrl();
     } else if (state === 'active') {
       refreshSessionUrl();
@@ -75,6 +81,7 @@ SurvicateIntegrations.prototype.addUXCamIntegration = function (): () => void {
 
   return () => {
     isActive = false;
+    clearTimeout(verificationTimer);
     verificationListener?.remove?.();
     appStateListener.remove();
     removeIntegration();

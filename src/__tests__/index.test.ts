@@ -50,6 +50,7 @@ describe('addUXCamIntegration', () => {
   let addAppStateListener: jest.SpyInstance;
 
   beforeEach(() => {
+    jest.useFakeTimers({ doNotFake: ['setImmediate'] });
     jest.resetAllMocks();
     addIntegration.mockReturnValue(removeIntegration);
     addVerificationListener.mockReturnValue({
@@ -59,6 +60,10 @@ describe('addUXCamIntegration', () => {
     addAppStateListener = jest
       .spyOn(AppState, 'addEventListener')
       .mockReturnValue({ remove: removeAppStateListener });
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   it('attaches the current session URL to answers', async () => {
@@ -71,23 +76,74 @@ describe('addUXCamIntegration', () => {
     });
   });
 
-  it('refreshes the session URL when UXCam verifies a session and when a survey is displayed', async () => {
+  it('refreshes the session URL when a survey is displayed', async () => {
     Survicate.integrations.addUXCamIntegration();
     await flush();
 
     urlForCurrentSession.mockResolvedValue('https://uxcam.example/second');
-    addVerificationListener.mock.calls[0][0]({ success: true });
+    addIntegration.mock.calls[0][0].onSurveyDisplayed({ surveyId: '1' });
     await flush();
+
     expect(setIntegrationPayload).toHaveBeenLastCalledWith('uxcam', {
       uxcam_url: 'https://uxcam.example/second',
     });
+  });
 
-    urlForCurrentSession.mockResolvedValue('https://uxcam.example/third');
-    addIntegration.mock.calls[0][0].onSurveyDisplayed({ surveyId: '1' });
+  it('reads the session URL as soon as UXCam verifies a session', async () => {
+    urlForCurrentSession.mockResolvedValue('');
+    Survicate.integrations.addUXCamIntegration();
+    await flush();
+
+    urlForCurrentSession.mockResolvedValue('https://uxcam.example/verified');
+    addVerificationListener.mock.calls[0][0]({ success: true });
+    await flush();
+
+    expect(setIntegrationPayload).toHaveBeenLastCalledWith('uxcam', {
+      uxcam_url: 'https://uxcam.example/verified',
+    });
+  });
+
+  it('reads the session URL again two seconds after UXCam verifies a session', async () => {
+    urlForCurrentSession.mockResolvedValue('');
+    Survicate.integrations.addUXCamIntegration();
+    await flush();
+
+    addVerificationListener.mock.calls[0][0]({ success: true });
+    await flush();
+    urlForCurrentSession.mockResolvedValue('https://uxcam.example/verified');
+    jest.advanceTimersByTime(1999);
+    await flush();
+    expect(setIntegrationPayload).toHaveBeenLastCalledWith('uxcam', {});
+
+    jest.advanceTimersByTime(1);
     await flush();
     expect(setIntegrationPayload).toHaveBeenLastCalledWith('uxcam', {
-      uxcam_url: 'https://uxcam.example/third',
+      uxcam_url: 'https://uxcam.example/verified',
     });
+  });
+
+  it('cancels the delayed read when the app goes to the background', async () => {
+    Survicate.integrations.addUXCamIntegration();
+    await flush();
+    addVerificationListener.mock.calls[0][0]({ success: true });
+
+    addAppStateListener.mock.calls[0][1]('background');
+    jest.advanceTimersByTime(2000);
+    await flush();
+
+    expect(setIntegrationPayload).toHaveBeenLastCalledWith('uxcam', {});
+  });
+
+  it('cancels the delayed read when the integration is removed', async () => {
+    const remove = Survicate.integrations.addUXCamIntegration();
+    await flush();
+    addVerificationListener.mock.calls[0][0]({ success: true });
+
+    remove();
+    jest.advanceTimersByTime(2000);
+    await flush();
+
+    expect(urlForCurrentSession).toHaveBeenCalledTimes(2);
   });
 
   it('clears the session URL when UXCam has no active session', async () => {
@@ -107,7 +163,7 @@ describe('addUXCamIntegration', () => {
       })
     );
     Survicate.integrations.addUXCamIntegration();
-    addVerificationListener.mock.calls[0][0]({ success: true });
+    addIntegration.mock.calls[0][0].onSurveyDisplayed({ surveyId: '1' });
     await flush();
     resolveFirst('https://uxcam.example/stale');
     await flush();
