@@ -62,7 +62,7 @@
   },
   "peerDependencies": {
     "@survicate/react-native-survicate": "^10.1.0",
-    "react-native": ">=0.60.0",
+    "react-native": ">=0.75.0",
     "react-native-ux-cam": "^6.0.0"
   },
   "jest": {
