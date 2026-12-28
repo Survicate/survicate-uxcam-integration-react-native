@@ -1,13 +1,11 @@
-import { NativeEventEmitter, NativeModules } from 'react-native';
-import { SurvicateIntegrations } from '@survicate/react-native-survicate';
+import Survicate, {
+  SurvicateIntegrations,
+  type QuestionAnsweredEvent,
+} from '@survicate/react-native-survicate';
+import { AppState } from 'react-native';
 import RNUxcam from 'react-native-ux-cam';
 
-// @ts-expect-error
-const isTurboModuleEnabled = global.__turboModuleProxy != null;
-
-const SurvicateUxcamIntegrationReactNativeModule = isTurboModuleEnabled
-  ? require('./NativeSurvicateUxcamIntegrationReactNative').default
-  : NativeModules.SurvicateUxcamIntegrationReactNative;
+const PROVIDER_NAME = 'uxcam';
 
 declare module '@survicate/react-native-survicate' {
   interface SurvicateIntegrations {
@@ -15,32 +13,70 @@ declare module '@survicate/react-native-survicate' {
   }
 }
 
+function logAnswer(event: QuestionAnsweredEvent): void {
+  RNUxcam.logEvent('survicate.Questionanswered', {
+    answer: event.answer.value ?? '',
+    question: event.question,
+    question_type: event.answer.type,
+    response_uuid: event.responseUuid,
+    visitor_uuid: event.visitorUuid,
+    survey_id: event.surveyId,
+    survey_name: event.surveyName,
+    response_url: event.panelAnswerUrl,
+  });
+}
+
+async function getSessionUrl(): Promise<string | null> {
+  try {
+    return (await RNUxcam.urlForCurrentSession()) ?? null;
+  } catch {
+    return null;
+  }
+}
+
 SurvicateIntegrations.prototype.addUXCamIntegration = function (): () => void {
-  const eventEmitter = new NativeEventEmitter(
-    SurvicateUxcamIntegrationReactNativeModule
-  );
+  let isActive = true;
+  let latestRequest = 0;
 
-  const onQuestionAnsweredCallback = (nativeEvent: any) => {
-    const eventArgs = {
-      answer: nativeEvent.answer,
-      question: nativeEvent.question,
-      question_type: nativeEvent.questionType,
-      response_uuid: nativeEvent.responseUuid,
-      visitor_uuid: nativeEvent.visitorUuid,
-      survey_id: nativeEvent.surveyId,
-      survey_name: nativeEvent.surveyName,
-      response_url: nativeEvent.panelAnswerUrl,
-    };
-
-    RNUxcam.logEvent('survicate.Questionanswered', eventArgs);
+  const clearSessionUrl = () => {
+    latestRequest++;
+    Survicate.setIntegrationPayload(PROVIDER_NAME, {});
   };
 
-  const onQuestionAnsweredListener = eventEmitter.addListener(
-    'survicate.uxcam.onQuestionAnswered',
-    onQuestionAnsweredCallback
-  );
+  const refreshSessionUrl = async () => {
+    const request = ++latestRequest;
+    const url = await getSessionUrl();
+    if (isActive && request === latestRequest) {
+      Survicate.setIntegrationPayload(
+        PROVIDER_NAME,
+        url ? { uxcam_url: url } : {}
+      );
+    }
+  };
+
+  const removeIntegration = Survicate.addIntegration({
+    providerName: PROVIDER_NAME,
+    onSurveyDisplayed: refreshSessionUrl,
+    onQuestionAnswered: (event) => {
+      logAnswer(event);
+      refreshSessionUrl();
+    },
+  });
+  const verificationListener =
+    RNUxcam.addVerificationListener?.(refreshSessionUrl);
+  const appStateListener = AppState.addEventListener('change', (state) => {
+    if (state === 'background') {
+      clearSessionUrl();
+    } else if (state === 'active') {
+      refreshSessionUrl();
+    }
+  });
+  refreshSessionUrl();
 
   return () => {
-    onQuestionAnsweredListener.remove();
+    isActive = false;
+    verificationListener?.remove?.();
+    appStateListener.remove();
+    removeIntegration();
   };
 };
