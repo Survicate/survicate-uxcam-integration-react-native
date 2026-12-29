@@ -1528,10 +1528,10 @@
   dependencies:
     "@sinonjs/commons" "^3.0.0"
 
-"@survicate/react-native-survicate@^10.0.0":
-  version "10.0.0"
-  resolved "https://registry.npmjs.org/@survicate/react-native-survicate/-/react-native-survicate-10.0.0.tgz#4ad46bb8135befebc0bd18ab5ceb6ffea01f93a3"
-  integrity sha512-cZYHVvwct6PKPCRqLiog2sY8cocRhkrq3k3Yn2JTvCQd5qDFZsNjZDBwoa9KNy+/6naf1CHeDe924q6OrN64aQ==
+"@survicate/react-native-survicate@^10.1.0":
+  version "10.1.0"
+  resolved "https://registry.yarnpkg.com/@survicate/react-native-survicate/-/react-native-survicate-10.1.0.tgz#78a97f85ab88217451e63e0c95201ff3acd254b6"
+  integrity sha512-OenqcS6Vu5pb0HbpGMgH0eVB1DA8R70lnMKvJf767CSyA3ZhwgqAVDnsirTBjx0MA3qssIH26ajqXeuU0j5tfw==
 
 "@types/babel__core@^7.1.14":
   version "7.20.5"
@@ -3712,10 +3712,10 @@ react-is@^18.0.0:
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-18.3.1.tgz#e83557dc12eae63a99e003a46388b1dcbb44db7e"
   integrity sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==
 
-react-native-ux-cam@^6.0.25:
-  version "6.0.25"
-  resolved "https://registry.yarnpkg.com/react-native-ux-cam/-/react-native-ux-cam-6.0.25.tgz#7c47ae5a7483396d83ed8d03541a52acc52b68f1"
-  integrity sha512-NvtuhG6GrJhqzJps0FrYlqm1fX4kuD1pOLF2dCsplfPDcsp2VuEIUTZp/g8prO2yfyI2sjAdTCEBj63adQsT4g==
+react-native-ux-cam@^6.1.0:
+  version "6.1.1"
+  resolved "https://registry.yarnpkg.com/react-native-ux-cam/-/react-native-ux-cam-6.1.1.tgz#997cecc328f2f038b32e528a2ea888f0c7f8bf9f"
+  integrity sha512-+poL3l1XLcfug0QUP89xziqNWbihR2sQp7Gcaw6/l3xhA1nbp2eh8wLgkzSUclcTPVm/7sOUrjqFxp6kELKt4g==
   dependencies:
     "@babel/runtime" "^7.20.0"
 

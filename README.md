@@ -27,7 +27,7 @@ yarn add @survicate/survicate-uxcam-integration-react-native
 > - [Survicate developer docs](https://developers.survicate.com/mobile-sdk/react-native/)
 > - [UXCam developer docs](https://developer.uxcam.com/docs/react-native)
 
-In order to activate the integration library, go to the place in your app where you initialize the Survicate SDK and add `SurvicateUXCamIntegration` integration:
+In order to activate the integration library, go to the place in your app where you initialize the Survicate SDK and add `SurvicateUXCamIntegration` integration. Call `addUXCamIntegration()` after `Survicate.initializeSdk()`:
 
 ```javascript
 import Survicate from '@survicate/react-native-survicate';
