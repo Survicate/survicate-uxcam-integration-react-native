@@ -122,16 +122,20 @@ describe('addUXCamIntegration', () => {
     });
   });
 
-  it('cancels the delayed read when the app goes to the background', async () => {
+  it('keeps the delayed read when the app goes to the background', async () => {
     Survicate.integrations.addUXCamIntegration();
     await flush();
     addVerificationListener.mock.calls[0][0]({ success: true });
+    await flush();
 
     addAppStateListener.mock.calls[0][1]('background');
+    urlForCurrentSession.mockResolvedValue('https://uxcam.example/verified');
     jest.advanceTimersByTime(2000);
     await flush();
 
-    expect(setIntegrationPayload).toHaveBeenLastCalledWith('uxcam', {});
+    expect(setIntegrationPayload).toHaveBeenLastCalledWith('uxcam', {
+      uxcam_url: 'https://uxcam.example/verified',
+    });
   });
 
   it('cancels the delayed read when the integration is removed', async () => {
@@ -174,13 +178,17 @@ describe('addUXCamIntegration', () => {
     });
   });
 
-  it('clears the session URL in the background and refreshes it when the app is active again', async () => {
+  it('keeps the session URL in the background and refreshes it when the app is active again', async () => {
     Survicate.integrations.addUXCamIntegration();
     await flush();
     const onAppStateChange = addAppStateListener.mock.calls[0][1];
 
     onAppStateChange('background');
-    expect(setIntegrationPayload).toHaveBeenLastCalledWith('uxcam', {});
+    await flush();
+    expect(setIntegrationPayload).toHaveBeenCalledTimes(1);
+    expect(setIntegrationPayload).toHaveBeenLastCalledWith('uxcam', {
+      uxcam_url: 'https://uxcam.example/session',
+    });
 
     urlForCurrentSession.mockResolvedValue('https://uxcam.example/new');
     onAppStateChange('active');

@@ -40,11 +40,6 @@ SurvicateIntegrations.prototype.addUXCamIntegration = function (): () => void {
   let latestRequest = 0;
   let verificationTimer: ReturnType<typeof setTimeout> | undefined;
 
-  const clearSessionUrl = () => {
-    latestRequest++;
-    Survicate.setIntegrationPayload(PROVIDER_NAME, {});
-  };
-
   const refreshSessionUrl = async () => {
     const request = ++latestRequest;
     const url = await getSessionUrl();
@@ -70,10 +65,7 @@ SurvicateIntegrations.prototype.addUXCamIntegration = function (): () => void {
     verificationTimer = setTimeout(refreshSessionUrl, SESSION_URL_DELAY_MS);
   });
   const appStateListener = AppState.addEventListener('change', (state) => {
-    if (state === 'background') {
-      clearTimeout(verificationTimer);
-      clearSessionUrl();
-    } else if (state === 'active') {
+    if (state === 'active') {
       refreshSessionUrl();
     }
   });
