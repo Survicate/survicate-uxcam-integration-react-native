@@ -10,8 +10,8 @@ export default function App() {
     const configuration = { userAppKey: 'YOUR API KEY' };
     RNUxcam.startWithConfiguration(configuration);
     Survicate.initializeSdk();
-    Survicate.integrations.addUXCamIntegration();
-  });
+    return Survicate.integrations.addUXCamIntegration();
+  }, []);
 
   const handlePress = () => {
     Survicate.invokeEvent('example_event');
